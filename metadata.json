@@ -1,0 +1,7 @@
+{
+  "name": "ECHO_CHAMBER_PROTOCOL",
+  "description": "A VR horror surveillance experience. Manipulate live feeds and synthetic echoes in a disturbing volumetric void.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
