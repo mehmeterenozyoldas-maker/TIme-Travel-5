@@ -2,6 +2,8 @@ import React, { useRef, useMemo, useLayoutEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { XR } from '@react-three/xr';
 import * as THREE from 'three';
+import { EffectComposer, Noise, Vignette, Bloom, Glitch, Scanline } from '@react-three/postprocessing';
+import { BlendFunction, GlitchMode } from 'postprocessing';
 import { ScreenMesh } from './ScreenMesh';
 import { AppConfig, LayoutType, StreamFeed } from '../types';
 
@@ -178,6 +180,21 @@ export const Experience: React.FC<ExperienceProps> = ({ feeds, config, store }) 
       </group>
 
       <HorrorParticles />
+
+      <EffectComposer disableNormalPass>
+        <Bloom luminanceThreshold={0.2} luminanceSmoothing={0.9} intensity={1.5} />
+        <Noise opacity={config.staticNoise} blendFunction={BlendFunction.OVERLAY} />
+        <Vignette eskil={false} offset={0.1} darkness={1.1} />
+        <Glitch 
+            delay={[1.5, 3.5]} 
+            duration={[0.1, 0.3]} 
+            strength={[0.1 + config.distortion, 0.2 + config.distortion]} 
+            mode={GlitchMode.SPORADIC} 
+            active={config.distortion > 0} 
+            ratio={0.85}
+        />
+        <Scanline density={1.5} opacity={0.3} />
+      </EffectComposer>
     </XR>
   );
 };
